@@ -32,9 +32,10 @@
       color: var(--ink);
       font-family: "Amiri", serif;
       background:
-        radial-gradient(circle at 15% 12%, rgba(255,255,255,.9), transparent 28%),
-        radial-gradient(circle at 85% 85%, rgba(255,226,168,.35), transparent 24%),
-        linear-gradient(145deg, #fffafb, #f8e7ed 58%, #f3dae4);
+        radial-gradient(circle at 12% 10%, rgba(255,255,255,.96), transparent 24%),
+        radial-gradient(circle at 88% 86%, rgba(255,230,181,.42), transparent 23%),
+        linear-gradient(145deg, #fffafa, #faedf2 58%, #f3dce5);
+      background-attachment: fixed;
     }
 
     .stage {
@@ -52,7 +53,8 @@
     .envelope-label {
       margin-bottom: 14px;
       color: var(--gold-dark);
-      font-size: 17px;
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: 16px;
       font-weight: 700;
     }
 
@@ -230,8 +232,11 @@
       justify-content: center;
       padding: 38px 24px 30px;
       border: 2px solid var(--gold);
-      border-radius: 26px;
-      background: rgba(255,253,254,.96);
+      border-radius: 180px 180px 26px 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201,159,61,.10) 0 8%, transparent 8.5%),
+        conic-gradient(from 45deg at 50% 50%, transparent 0 12.5%, rgba(201,159,61,.04) 12.5% 25%, transparent 25% 37.5%, rgba(184,114,140,.03) 37.5% 50%, transparent 50% 62.5%, rgba(201,159,61,.04) 62.5% 75%, transparent 75% 87.5%, rgba(184,114,140,.03) 87.5%),
+        rgba(255,253,254,.97);
       box-shadow: 0 24px 60px rgba(122,73,91,.16);
       text-align: center;
       animation: cardIn .75s cubic-bezier(.22,1,.36,1);
@@ -241,8 +246,8 @@
       content: "";
       position: absolute;
       inset: 11px;
-      border: 1px solid rgba(201,159,61,.68);
-      border-radius: 19px;
+      border: 1.5px solid rgba(201,159,61,.72);
+      border-radius: 168px 168px 18px 18px;
       pointer-events: none;
     }
 
