@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff7fa">
   <title>دعوة عقيقة جوديا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --pink-50: #fffafd;
-      --pink-100: #fff2f6;
-      --pink-300: #eab9c8;
-      --pink-500: #bd7189;
-      --pink-700: #8f4d64;
-      --gold: #c89f35;
-      --gold-light: #f1ddb0;
-      --ink: #4d3039;
+      --pink-light: #fff5f8;
+      --pink: #ebc5d1;
+      --pink-mid: #d99eb1;
+      --pink-deep: #b8728c;
+      --gold: #c99f3d;
+      --gold-dark: #987323;
+      --ink: #50333c;
     }
 
     * { box-sizing: border-box; }
@@ -25,192 +23,318 @@
     body {
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
       overflow-x: hidden;
-      padding: 30px 16px 70px;
-      color: var(--ink);
-      font-family: "Amiri", serif;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .95) 0 3%, transparent 18%),
-        radial-gradient(circle at 88% 82%, rgba(255, 230, 179, .35), transparent 22%),
-        linear-gradient(145deg, #fffafb 0%, #faedf2 48%, #f5dde6 100%);
-    }
-
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      width: 320px;
-      height: 320px;
-      border: 1px solid rgba(200, 159, 53, .18);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    body::before { top: -190px; right: -150px; box-shadow: 0 0 0 24px rgba(200, 159, 53, .035); }
-    body::after { bottom: -210px; left: -160px; box-shadow: 0 0 0 28px rgba(189, 113, 137, .025); }
-
-    .invitation {
-      position: relative;
-      width: min(440px, 94vw);
-      min-height: 650px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 44px 30px 34px;
-      text-align: center;
+      padding: 28px 16px 64px;
+      color: var(--ink);
+      font-family: "Amiri", serif;
       background:
-        linear-gradient(rgba(255, 255, 255, .94), rgba(255, 253, 254, .94)),
-        repeating-linear-gradient(45deg, transparent 0 10px, rgba(200, 159, 53, .04) 10px 11px);
-      border: 1.5px solid var(--gold);
-      border-radius: 28px;
-      box-shadow: 0 24px 65px rgba(122, 73, 91, .16);
-      animation: appear .9s cubic-bezier(.22, 1, .36, 1) both;
+        radial-gradient(circle at 15% 12%, rgba(255,255,255,.9), transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(255,226,168,.35), transparent 24%),
+        linear-gradient(145deg, #fffafb, #f8e7ed 58%, #f3dae4);
     }
 
-    .invitation::before {
+    .stage {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hidden { display: none !important; }
+
+    .envelope-label {
+      margin-bottom: 14px;
+      color: var(--gold-dark);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(350px, 92vw);
+      height: 230px;
+      cursor: pointer;
+      perspective: 1000px;
+      filter: drop-shadow(0 22px 32px rgba(151, 105, 122, .22));
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fbe0e8, #eab9c8);
+    }
+
+    .envelope-body::before {
       content: "";
       position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(200, 159, 53, .72);
-      border-radius: 21px;
+      inset: 9px;
+      z-index: 6;
+      border: 1px dashed rgba(201, 159, 61, .8);
+      border-radius: 9px;
       pointer-events: none;
     }
 
-    .invitation::after {
-      content: "❦";
+    .left-fold,
+    .right-fold {
       position: absolute;
-      bottom: 13px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--gold);
-      background: #fffafb;
-      padding: 0 12px;
-      font-size: 23px;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
     }
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(24px) scale(.97); }
+    .left-fold { background: linear-gradient(135deg, #f7d4df, #e1adb9); clip-path: polygon(0 0, 50% 58%, 0 100%); }
+    .right-fold { background: linear-gradient(225deg, #f7d4df, #e1adb9); clip-path: polygon(100% 0, 50% 58%, 100% 100%); }
+
+    .bottom-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(180deg, #f5cad6, #dda4b4);
+      clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 5;
+      width: 100%;
+      height: 64%;
+      transform-origin: top center;
+      transition: transform .85s cubic-bezier(.22, 1, .36, 1);
+      background: linear-gradient(180deg, #fceaf0, #efcad5);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .letter {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 12px;
+      z-index: 2;
+      height: 84%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      background: #fffdfd;
+      color: var(--pink-deep);
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: center;
+      transition: transform .95s cubic-bezier(.22, 1, .36, 1) .22s;
+    }
+
+    .letter small {
+      display: block;
+      color: var(--gold-dark);
+      font-size: 16px;
+    }
+
+    .envelope.open .flap {
+      z-index: 1;
+      transform: rotateX(175deg);
+    }
+
+    .envelope.open .letter { transform: translateY(-118px); }
+
+    .bow {
+      position: absolute;
+      top: 51%;
+      left: 50%;
+      z-index: 7;
+      width: 92px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      transition: opacity .35s ease, transform .45s ease;
+    }
+
+    .bow::before,
+    .bow::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      width: 42px;
+      height: 42px;
+      border: 3px solid #fff0f4;
+      background: linear-gradient(145deg, #e9b0c1, #b96f88);
+      box-shadow: 0 5px 12px rgba(137, 82, 104, .25);
+    }
+
+    .bow::before {
+      right: 46px;
+      border-radius: 70% 35% 65% 35%;
+      transform: rotate(18deg);
+    }
+
+    .bow::after {
+      left: 46px;
+      border-radius: 35% 70% 35% 65%;
+      transform: rotate(-18deg);
+    }
+
+    .knot {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      transform: translateX(-50%) rotate(45deg);
+      border: 3px solid #fff0f4;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #f1c8d4, #bd7a91);
+      box-shadow: 0 4px 10px rgba(137,82,104,.22);
+    }
+
+    .envelope.open .bow {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.2);
+    }
+
+    .open-button {
+      margin-top: 18px;
+      padding: 11px 28px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, #c58da1, #9e5b73);
+      box-shadow: 0 10px 22px rgba(158,91,115,.24);
+      font-family: "Amiri", serif;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 38px 24px 30px;
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      background: rgba(255,253,254,.96);
+      box-shadow: 0 24px 60px rgba(122,73,91,.16);
+      text-align: center;
+      animation: cardIn .75s cubic-bezier(.22,1,.36,1);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(201,159,61,.68);
+      border-radius: 19px;
+      pointer-events: none;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(25px) scale(.96); }
       to { opacity: 1; transform: none; }
     }
 
-    .ornament {
+    .card-ornament {
       color: var(--gold);
-      font-size: 19px;
-      letter-spacing: 8px;
-      margin-bottom: 14px;
+      font-size: 18px;
+      letter-spacing: 7px;
     }
 
-    .name-mark {
-      width: 82px;
-      height: 82px;
-      display: grid;
-      place-items: center;
-      margin: 4px 0 18px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      color: var(--pink-700);
-      background:
-        radial-gradient(circle, #fff 0 48%, transparent 49%),
-        linear-gradient(145deg, #fff7dc, #d9b85d);
-      box-shadow: 0 10px 24px rgba(200, 159, 53, .18);
-      font-family: "Aref Ruqaa", serif;
-      font-size: 39px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--gold);
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: .5px;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--pink-700);
+    .card h1 {
+      margin: 14px 0 8px;
+      color: var(--pink-deep);
       font-family: "Aref Ruqaa", "Amiri", serif;
-      font-size: clamp(38px, 10vw, 54px);
+      font-size: clamp(38px, 10vw, 52px);
       font-weight: 700;
       line-height: 1.25;
     }
 
-    .intro {
-      max-width: 340px;
-      margin: 12px 0 20px;
-      color: #74525d;
-      font-size: 19px;
-      line-height: 1.9;
+    .welcome {
+      margin: 0 0 18px;
+      color: #76535e;
+      font-size: 20px;
       font-weight: 700;
+      line-height: 1.9;
     }
 
-    .separator {
-      width: 72%;
-      height: 20px;
-      margin: 2px 0 16px;
+    .divider {
+      width: 70%;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      margin: 2px 0 16px;
       color: var(--gold);
     }
 
-    .separator::before,
-    .separator::after {
+    .divider::before,
+    .divider::after {
       content: "";
       height: 1px;
       flex: 1;
       background: linear-gradient(90deg, transparent, var(--gold));
     }
 
-    .separator::after { background: linear-gradient(90deg, var(--gold), transparent); }
+    .divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
 
     .details {
       width: 100%;
       display: grid;
-      gap: 11px;
+      gap: 10px;
     }
 
     .detail {
-      padding: 12px 16px 10px;
-      border: 1px solid rgba(200, 159, 53, .42);
+      padding: 12px 15px 10px;
+      border: 1px solid rgba(201,159,61,.44);
       border-radius: 15px;
       background: linear-gradient(145deg, #fff9fb, #fffdf7);
     }
 
-    .label {
+    .detail-label {
       display: block;
-      margin-bottom: 3px;
-      color: var(--gold);
+      color: var(--gold-dark);
       font-size: 15px;
       font-weight: 700;
     }
 
-    .value {
+    .detail-value {
       display: block;
       direction: ltr;
       unicode-bidi: isolate;
       color: var(--ink);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       line-height: 1.5;
     }
 
-    .location {
+    .maps {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      margin-top: 18px;
-      padding: 10px 22px;
+      min-height: 50px;
+      margin-top: 16px;
+      padding: 10px 20px;
       border: 1px solid var(--gold);
       border-radius: 999px;
       color: #fff;
-      background: linear-gradient(135deg, var(--pink-700), var(--pink-500));
-      box-shadow: 0 10px 22px rgba(143, 77, 100, .22);
+      background: linear-gradient(135deg, #b8728c, #965970);
+      box-shadow: 0 10px 20px rgba(150,89,112,.22);
       text-decoration: none;
       font-size: 17px;
       font-weight: 700;
@@ -218,60 +342,103 @@
 
     .spark {
       position: fixed;
-      z-index: 20;
+      z-index: 1;
       pointer-events: none;
       color: var(--gold);
-      animation: drift 7s linear infinite;
-      opacity: .45;
+      opacity: .38;
+      animation: rise linear infinite;
     }
 
-    @keyframes drift {
+    @keyframes rise {
       from { transform: translateY(105vh) rotate(0); }
-      to { transform: translateY(-15vh) rotate(360deg); }
+      to { transform: translateY(-12vh) rotate(360deg); }
     }
 
     @media (max-width: 390px) {
-      .invitation { min-height: 620px; padding: 38px 20px 30px; }
-      .name-mark { width: 74px; height: 74px; }
-      .intro { font-size: 18px; }
-      .value { font-size: 18px; }
+      .card { min-height: 570px; padding: 34px 18px 26px; }
+      .welcome { font-size: 18px; }
+      .detail-value { font-size: 17px; }
+      .letter { font-size: 22px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <main class="invitation" aria-label="دعوة عقيقة جوديا">
-    <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
-    <div class="name-mark" aria-label="جوديا">ج</div>
-    <p class="eyebrow">دعوة خاصة</p>
-    <h1>عقيقة جوديا</h1>
-    <p class="intro">يسعدنا أن تشاركوا معنا فرحتنا بهذه المناسبة المباركة</p>
-    <div class="separator" aria-hidden="true">◆</div>
-    <section class="details" aria-label="تفاصيل المناسبة">
-      <div class="detail">
-        <span class="label">التاريخ والساعة</span>
-        <span class="value">05/01/2027 • 13:00</span>
+  <section class="stage" id="envelopeStage" aria-label="بِطاقة دعوة عقيقة جوديا">
+    <div class="envelope-label">اضغطي على الظرف لفتح الدعوة</div>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="فتح ظرف الدعوة">
+      <div class="letter">
+        مرحبًا بكم في عقيقة جوديا
+        <small>05/01/2027 • 13:00</small>
       </div>
-      <div class="detail">
-        <span class="label">المكان</span>
-        <span class="value">Via Giacomo Rossini 19, Solza</span>
+      <div class="envelope-body">
+        <div class="left-fold"></div>
+        <div class="right-fold"></div>
+        <div class="bottom-fold"></div>
+        <div class="flap"></div>
       </div>
-    </section>
-    <a class="location" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Giacomo+Rossini+19,+Solza" target="_blank" rel="noopener noreferrer">📍 الموقع على خرائط جوجل</a>
-  </main>
+      <div class="bow" aria-hidden="true"><div class="knot"></div></div>
+    </div>
+    <button class="open-button" id="openButton" type="button">فتح الدعوة</button>
+  </section>
+
+  <section class="stage hidden" id="cardStage" aria-label="تفاصيل دعوة عقيقة جوديا">
+    <article class="card">
+      <div class="card-ornament" aria-hidden="true">✦ ❀ ✦</div>
+      <h1>مرحبًا بكم في عقيقة جوديا</h1>
+      <p class="welcome">يسعدنا حضوركم ومشاركتكم فرحتنا بهذه المناسبة المباركة</p>
+      <div class="divider" aria-hidden="true">◆</div>
+      <div class="details">
+        <div class="detail">
+          <span class="detail-label">التاريخ والساعة</span>
+          <span class="detail-value">05/01/2027 • 13:00</span>
+        </div>
+        <div class="detail">
+          <span class="detail-label">المكان</span>
+          <span class="detail-value">Via Giacomo Rossini 19, Solza</span>
+        </div>
+      </div>
+      <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Giacomo+Rossini+19,+Solza" target="_blank" rel="noopener noreferrer">📍 الموقع على خرائط جوجل</a>
+    </article>
+  </section>
 
   <script>
-    for (let i = 0; i < 18; i++) {
+    const envelope = document.getElementById("envelope");
+    const envelopeStage = document.getElementById("envelopeStage");
+    const cardStage = document.getElementById("cardStage");
+    let opening = false;
+
+    function openInvitation() {
+      if (opening) return;
+      opening = true;
+      envelope.classList.add("open");
+      setTimeout(() => {
+        envelopeStage.classList.add("hidden");
+        cardStage.classList.remove("hidden");
+        opening = false;
+      }, 1100);
+    }
+
+    envelope.addEventListener("click", openInvitation);
+    envelope.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openInvitation();
+      }
+    });
+    document.getElementById("openButton").addEventListener("click", openInvitation);
+
+    for (let i = 0; i < 22; i++) {
       const spark = document.createElement("span");
       spark.className = "spark";
       spark.textContent = i % 3 === 0 ? "✦" : "·";
       spark.style.left = Math.random() * 100 + "vw";
-      spark.style.fontSize = 8 + Math.random() * 10 + "px";
-      spark.style.animationDuration = 6 + Math.random() * 7 + "s";
-      spark.style.animationDelay = -Math.random() * 10 + "s";
+      spark.style.fontSize = 7 + Math.random() * 9 + "px";
+      spark.style.animationDuration = 6 + Math.random() * 8 + "s";
+      spark.style.animationDelay = -Math.random() * 12 + "s";
       document.body.appendChild(spark);
     }
   </script>
